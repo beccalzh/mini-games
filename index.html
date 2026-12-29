@@ -82,7 +82,6 @@ header #sc{flex:none;display:grid;text-align:right}
 #box .row{display:flex;justify-content:center;gap:4px;height:64px}
 #box .row svg{width:64px}
 #box button{display:block;width:100%;min-height:50px;border-radius:12px;margin-top:10px;background:var(--gold);color:#3a1020}
-#box a{display:block;margin-top:12px;padding:10px;color:inherit}
 #box button+button{background:var(--wood);color:#fff}
 </style>
 <div id="ov"><div id="box" role="dialog" aria-modal="true"></div></div>
@@ -167,7 +166,7 @@ function clear(i){const el=cab.children[i],b=el.getBoundingClientRect(),cols=['#
 function add(c,s,h,ms=1100){const e=document.createElement('div');e.className=c;e.style.cssText=s;e.innerHTML=h;fx.append(e);if(c!=='gh')setTimeout(()=>e.remove(),ms);return e}
 
 function dlg(h,p,btns,pics){$('box').innerHTML=(pics?`<div class="row">${pics.map(svg).join('')}</div>`:'')+`<h2>${h}</h2><p>${p}</p>`+btns.map((b,i)=>`<button id="d${i}">${b[0]}</button>`).join('');btns.forEach((b,i)=>$('d'+i).onclick=b[1]);$('ov').hidden=false;$('d0').focus({preventScroll:true})}
-function home(){run=false;cancel();dlg('櫃子三消','把三個一樣的東西放進同一格就會消除，格子空了，後面的黑影會往前補。趁黃條還沒歸零再消一組，分數會越疊越高。'+(best.t||best.r?`<br><b>最佳紀錄</b><br>限時 ${best.t}・悠閒 ${best.r}`:''),[['限時挑戰',()=>level(1,0,false)],['悠閒模式',()=>level(1,0,true)]],[0,0,0]);$('box').insertAdjacentHTML('beforeend','<a href="../">回到 Tzu Han Lin 的網站</a>')}
+function home(){run=false;cancel();dlg('櫃子三消','把三個一樣的東西放進同一格就會消除，格子空了，後面的黑影會往前補。趁黃條還沒歸零再消一組，分數會越疊越高。'+(best.t||best.r?`<br><b>最佳紀錄</b><br>限時 ${best.t}・悠閒 ${best.r}`:''),[['限時挑戰',()=>level(1,0,false)],['悠閒模式',()=>level(1,0,true)]],[0,0,0])}
 function win(){run=false;const b=S.relax?0:Math.ceil(S.t)*10;S.score+=b;hud();const q=S;tone(523,.2,'triangle',.3);tone(784,.4,'triangle',.45);
  setTimeout(()=>dlg('整理完成！',`總分 ${q.score}・最高 Combo ×${q.max}`+(b?`<br>剩餘時間加分 +${b}`:'')+(q.nb?'<br>刷新最佳紀錄！':''),[['下一關',()=>level(q.l+1,q.score,q.relax)],['回首頁',home]],[8,14,8]),800)}
 function lose(){run=false;cancel();const q=S;tone(220,.3);tone(165,.5,'triangle',.2);dlg('時間到！',`第 ${q.l} 關・總分 ${q.score}`+(q.nb?'<br>刷新最佳紀錄！':''),[['再試這關',()=>level(q.l,q.base,false)],['回首頁',home]],[5,5,5])}
