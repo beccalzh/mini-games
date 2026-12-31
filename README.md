@@ -1,6 +1,6 @@
 # 小遊戲
 
-兩個網頁小遊戲，從選單挑一個來玩：https://beccalzh.github.io/shelf-match/
+兩個網頁小遊戲，從選單挑一個來玩：https://beccalzh.github.io/mini-games/
 
 | [櫃子三消](cabinet/) | [聽什麼牌](tenpai/) |
 | --- | --- |
