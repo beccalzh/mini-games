@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>聽什麼牌</title>
+<meta name="description" content="看一排麻將選出聽哪幾張牌，七個等級，包含哩咕哩咕。">
+<meta property="og:title" content="聽什麼牌">
+<meta property="og:image" content="https://beccalzh.github.io/shelf-match/tenpai/preview.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Serif+TC:wght@900&family=Noto+Sans+TC:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--felt:#1b5139;--felt2:#2f7a55;--felt3:#123a29;--wood:#3b2113;--wood2:#5d3820;--rim:#7a4a28;--tag:#d9a663;--lamp:#ffdf94;--red:#b3261e;--cream:#fff3d6;--soft:#dcebd9;--face:#fffaea;--bone:#e2d4ae;--bam:#bb7f34;--ink:#2a160b;--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--chalk:"LXGW WenKai TC","Kaiti TC","BiauKai",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--felt3);color:var(--cream);font:500 16px/1.5 "Noto Sans TC","PingFang TC",sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+button{font:inherit;font-weight:700;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.wrap{max-width:860px;margin:auto;padding-inline:12px}
+.t{--h:4px;display:block;position:relative;padding:0;width:100%;aspect-ratio:3/4;border-radius:11%/8%;background:linear-gradient(160deg,#fffef8,var(--face) 45%,#f3e8c9);box-shadow:inset 0 1px 0 #fff,0 calc(var(--h)*.55) 0 var(--bone),0 calc(var(--h)*1.6) 0 var(--bam),0 calc(var(--h)*2) 0 #7d5220,2px calc(var(--h)*3) 5px #0008}
+.t svg{display:block;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:relative;background:radial-gradient(ellipse 60% 130% at 50% 60%,#ffcf7a66,transparent 70%),repeating-linear-gradient(90deg,#0000 0 58px,#0004 58px 60px),linear-gradient(var(--wood),var(--wood2));border-bottom:9px solid var(--rim);box-shadow:0 3px 0 var(--wood),0 8px 12px #0006}
+.top{display:flex;justify-content:space-between;align-items:flex-start;padding-top:12px}
+h1{margin:0;padding:9px 14px 11px;font:900 25px/1.1 var(--serif);white-space:nowrap;color:var(--cream);background:linear-gradient(#c5332a,var(--red));border:3px solid #7d1610;border-radius:4px;box-shadow:0 4px 7px #0007}
+.lamp{position:absolute;left:50%;top:0;width:84px;transform:translateX(-50%)}
+.bb{display:flex;gap:14px;padding:5px 13px 7px;background:#26382f;border:4px solid var(--rim);border-radius:3px;box-shadow:0 4px 7px #0007;font-family:var(--chalk);text-align:center;font-size:14px;line-height:1.15;color:#eef4ea}
+.bb b{display:block;font-size:23px;line-height:1.05;font-variant-numeric:tabular-nums}
+#lv{display:grid;grid-template-columns:repeat(7,minmax(0,50px));justify-content:space-between;padding-block:17px 11px}
+#lv button{position:relative;writing-mode:vertical-rl;height:60px;padding:8px 0 0;width:100%;display:grid;place-items:center;font:900 19px/1 var(--serif);letter-spacing:2px;color:var(--ink);background:linear-gradient(100deg,#e6b878,var(--tag) 50%,#c08a48);border-radius:3px;box-shadow:0 4px 6px #0007}
+#lv button::before{content:"";position:absolute;top:5px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#4a2c16;box-shadow:0 -1px 0 #fff6}
+#lv button[aria-pressed=true]{color:var(--cream);background:linear-gradient(100deg,#d0392f,var(--red));transform:translateY(5px);box-shadow:0 0 0 2px var(--lamp),0 6px 9px #0008}
+</style>
+<header><svg class="lamp" viewBox="0 0 84 78" aria-hidden="true"><path d="M42 0v24" stroke="#120a05" stroke-width="3"/><path d="M34 22h16v9H34z" fill="#c9973f"/><ellipse cx="42" cy="60" rx="17" ry="13" fill="#fff6cf"/><path d="M34 30h16q4 14 30 27v5H4v-5q26-13 30-27z" fill="#1d6a52"/><path d="M50 30q4 14 30 27v5H58Q52 46 44 30z" fill="#114736"/><path d="M4 58h76v5H4z" fill="#f1e6c4"/></svg>
+<div class="wrap"><div class="top"><h1>聽什麼牌</h1><div class="bb"><span><b id="sk">0</b>連對</span><span><b id="bk">0</b>最佳</span></div></div><nav id="lv" aria-label="選擇等級"></nav></div></header>
+<style>
+main{padding-top:10px;min-height:calc(100vh - 185px)}
+.felt{background:radial-gradient(ellipse 90% 420px at 50% 60px,var(--felt2),var(--felt) 60%,var(--felt3))}
+#q{margin:0;font-size:18px;font-weight:700;line-height:1.3}
+#d{margin:0 0 9px;color:var(--soft);font-size:14px;min-height:21px}
+#d.tip{color:var(--lamp)}
+#hand{position:relative;padding-bottom:26px}
+#hand::after{content:"";position:absolute;inset:auto 0 0;height:11px;border-radius:2px;background:linear-gradient(#a9693a,var(--rim) 45%,#54301a);box-shadow:0 4px 5px #0006}
+.line{display:grid;grid-template-columns:repeat(var(--c),minmax(0,60px));justify-content:center;gap:14px 2px}
+.line .t{--h:6px;animation:up .3s both;animation-delay:calc(var(--i)*18ms)}
+@keyframes up{from{transform:translateY(16px);opacity:0}}
+@media(min-width:760px){.line{grid-template-columns:repeat(var(--n),minmax(0,60px))}}
+.tools{display:flex;gap:8px;margin:12px 0 12px}
+.tools button{min-height:44px;padding:0 12px;border-radius:6px;background:#0d2c1f;color:var(--cream)}
+.tools a{display:grid;place-items:center;min-height:44px;padding:0 12px;border-radius:6px;background:#0d2c1f;color:var(--cream);font-weight:700;text-decoration:none}
+.tools button:disabled{opacity:.5;cursor:default}
+#snd{margin-left:auto;padding:0;width:44px;display:grid;place-items:center}
+#snd svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+</style>
+<main class="felt"><div class="wrap"><p id="q"></p><p id="d" aria-live="polite"></p><div id="hand"></div>
+<div class="tools"><button id="hs">理牌</button><button id="hn">聽幾種</button><button id="help">規則</button><a href="../">選單</a><button id="snd"></button></div>
+<style>
+#pad{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:11px 4px;max-width:600px;margin:auto}
+#pad .t{transition:transform .12s}
+#pad .t:active{transform:translateY(3px)}
+#pad .t[aria-pressed=true]{--h:7px;transform:translateY(-8px);background:var(--lamp);outline:2px solid #fff}
+.bar{position:sticky;bottom:0;z-index:3;max-width:600px;margin:10px auto 0;padding:10px 0 12px;display:flex;gap:8px;background:linear-gradient(transparent,var(--felt3) 26%)}
+.go{flex:1;min-height:48px;border-radius:8px;background:linear-gradient(#e9bd7c,var(--tag));color:var(--ink);font-size:18px;box-shadow:0 5px 0 #8a5a2a}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #8a5a2a}
+.go:disabled{background:#0d2c1f;color:var(--soft);box-shadow:none;cursor:default}
+.go.alt{background:linear-gradient(#d0392f,var(--red));color:var(--cream);box-shadow:0 5px 0 #6d130e}
+#res{padding-top:18px}
+#res p{margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px 6px}
+.w{width:46px;text-align:center;font-size:13px;line-height:1.2;background:none;padding:0;color:var(--cream)}
+.w .t{margin-bottom:14px}
+.w[aria-pressed=true] .t{outline:3px solid var(--lamp);outline-offset:1px;transform:translateY(-4px)}
+.w.bad .t{filter:brightness(.62)}
+.gs{display:flex;flex-wrap:wrap;gap:16px 10px}
+.g{display:flex;gap:1px}
+#hand .g .t{--h:5px;width:clamp(31px,9.2vw,50px);animation:flat .26s both;animation-delay:calc(var(--i)*22ms)}
+@keyframes flat{from{transform:rotateX(70deg) translateY(-10px);opacity:.3}}
+#hand .g .hit{background:var(--lamp);outline:2px solid #fff;z-index:2;animation:fly .5s .3s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes fly{from{transform:translate(20px,260px) rotate(25deg) scale(1.5);opacity:0}}
+#hand h3{margin:0 0 8px;font-size:15px}#hand .gs+h3{margin-top:20px}
+#seal{position:absolute;right:4px;bottom:20px;z-index:4;width:82px;height:82px;display:grid;place-items:center;font:900 52px/1 var(--serif);color:var(--cream);background:var(--red);border:4px solid var(--cream);border-radius:10px;box-shadow:0 5px 12px #0008;pointer-events:none;animation:seal 1.7s .75s both}
+@keyframes seal{0%{transform:scale(2.6) rotate(8deg);opacity:0}16%{transform:scale(.94) rotate(-9deg);opacity:1}24%,78%{transform:rotate(-9deg);opacity:1}100%{transform:rotate(-9deg);opacity:0}}
+dialog{border:6px solid var(--rim);border-radius:6px;padding:18px;max-width:520px;width:calc(100% - 24px);max-height:86vh;overflow:auto;background:#f2e2bd;color:var(--ink)}
+dialog:focus{outline:0}
+dialog::backdrop{background:#000b}
+dialog h2{font:900 26px/1.1 var(--serif);margin:0 0 8px}dialog h3{margin:18px 0 6px;font-size:17px}dialog p{margin:0 0 10px}
+dialog .g .t{--h:2px;width:clamp(20px,5.6vw,28px)}dialog .gs{gap:11px 7px}dialog .go{width:100%}
+</style>
+<section id="play"><div id="pad" role="group" aria-label="選出所有聽的牌"></div><div class="bar"><button class="go" id="ok" disabled></button></div></section>
+<section id="res" hidden></section></div></main>
+<dialog id="dlg" tabindex="-1" aria-labelledby="dh"></dialog>
+<script>
+{
+//LOGIC 牌的編號：0-8 萬、9-17 筒、18-26 索、27-33 東南西北中發白
+const NUM='一二三四五六七八九',HON='東南西北中發白';
+const name=k=>k<27?NUM[k%9]+'萬筒索'[k/9|0]:HON[k-27];
+const cnt=h=>{const c=Array(34).fill(0);h.forEach(k=>c[k]++);return c};
+function melds(c){const i=c.findIndex(x=>x);if(i<0)return[];
+ if(c[i]>2){c[i]-=3;const r=melds(c);c[i]+=3;if(r)return[[i,i,i],...r]}
+ if(i<27&&i%9<7&&c[i+1]&&c[i+2]){c[i]--;c[i+1]--;c[i+2]--;const r=melds(c);c[i]++;c[i+1]++;c[i+2]++;if(r)return[[i,i+1,i+2],...r]}
+ return null}
+// 一般胡牌：若干面子＋一對眼
+function std(c){for(let p=0;p<34;p++)if(c[p]>1){c[p]-=2;const r=melds(c);c[p]+=2;if(r)return[...r,[p,p]]}return null}
+// 哩咕哩咕：七對＋一刻，共 17 張；四張一樣算兩對
+function ligu(c){let n=0,o=-1;for(let k=0;k<34;k++){n+=c[k];if(c[k]%2){if(o>=0||c[k]!==3)return null;o=k}}
+ if(n!==17||o<0)return null;const g=[[o,o,o]];c.forEach((x,k)=>{if(k!==o)for(;x>0;x-=2)g.push([k,k])});return g}
+function waits(h){const c=cnt(h),w=[];for(let k=0;k<34;k++){if(c[k]>3)continue;c[k]++;const s=std(c),l=h.length===16?ligu(c):null;c[k]--;if(s||l)w.push({k,s,l})}return w}
+const R=n=>Math.floor(Math.random()*n),shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const LV=[
+ {n:'入門',d:'7 張，同一門花色，已理好',m:2,s:1},
+ {n:'初級',d:'10 張，兩門花色，已理好',m:3,s:2,h:.1},
+ {n:'中級',d:'16 張，花色和字牌都有，已理好',m:5,s:3,h:.18},
+ {n:'哩咕',d:'16 張，專練哩咕哩咕，已理好',m:5,s:3,l:1},
+ {n:'進階',d:'16 張，牌打亂',m:5,s:3,h:.15,x:1,min:2},
+ {n:'高手',d:'16 張，牌打亂，哩咕和一般牌型混著出',m:5,s:2,h:.12,x:1,l:.5},
+ {n:'雀神',d:'16 張清一色，牌打亂，也可能是哩咕',m:5,s:1,x:1,l:.3,min:2}];
+function rawStd(L,ss){const h=[];for(let i=0;i<L.m;i++){if(Math.random()<(L.h||0)){const k=27+R(7);h.push(k,k,k)}else{const b=ss[R(ss.length)]*9;if(Math.random()<.3){const k=b+R(9);h.push(k,k,k)}else{const k=b+R(7);h.push(k,k+1,k+2)}}}
+ const p=Math.random()<(L.h||0)?27+R(7):ss[R(ss.length)]*9+R(9);h.push(p,p);h.splice(R(h.length),1);return h}
+function rawLigu(L,ss){let pool=ss.flatMap(s=>[...Array(9).keys()].map(i=>s*9+i));if(L.s>1)pool.push(27,28,29,30,31,32,33);pool=shuf(pool);
+ const t=R(3),h=[],add=(n)=>{const k=pool.pop();for(let i=0;i<n;i++)h.push(k)};let p=8;
+ if(t===1){add(3);add(1);p=6}else if(t===2){add(3);add(3);p=5}
+ while(p>0){if(p>1&&(pool.length<p||Math.random()<.08)){add(4);p-=2}else{add(2);p--}}return h}
+function deal(l){const L=LV[l];for(let i=0;;i++){const ss=shuf([0,1,2]).slice(0,L.s),lg=Math.random()<(L.l||0),h=lg?rawLigu(L,ss):rawStd(L,ss);
+ if(cnt(h).some(x=>x>4))continue;const w=waits(h);if(!w.length||(!lg&&i<60&&w.length<(L.min||1)))continue;if(!lg&&w.some(x=>x.l)&&!L.l)continue;
+ h.sort((a,b)=>a-b);if(L.x)shuf(h);return{h,w}}}
+//END
+const $=i=>document.getElementById(i),store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+// 牌面
+const C={b:'#1a4698',g:'#0f7f45',r:'#c81e25'};
+const dot=(x,y,r,c)=>r>10.5?`<circle cx="${x}" cy="${y}" r="${r}" fill="${C[c]}"/><circle cx="${x}" cy="${y}" r="${r*.66}" fill="#fffaea"/><circle cx="${x}" cy="${y}" r="${r*.38}" fill="${C[c]}"/>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="${C[c]}"/><circle cx="${x}" cy="${y}" r="${r*.42}" fill="#fffaea"/>`;
+const bar=(x,y,c,h=20)=>`<g transform="translate(${x} ${y})" fill="${C[c]}"><rect x="-3.4" y="${-h/2}" width="6.8" height="${h}" rx="3"/><rect x="-5" y="${-h/2}" width="10" height="5" rx="2.5"/><rect x="-5" y="${h/2-5}" width="10" height="5" rx="2.5"/></g>`;
+const D=[0,[[30,40,22,'r']],[[30,22,13,'g'],[30,58,13,'b']],[[15,17,11,'b'],[30,40,11,'r'],[45,63,11,'g']],[[17,22,12,'b'],[43,22,12,'g'],[17,58,12,'g'],[43,58,12,'b']],[[15,18,11,'b'],[45,18,11,'g'],[30,40,11,'r'],[15,62,11,'g'],[45,62,11,'b']],[[18,16,10.4,'g'],[42,16,10.4,'g'],[18,41,10.4,'r'],[42,41,10.4,'r'],[18,64,10.4,'r'],[42,64,10.4,'r']],[[12,12,8.4,'g'],[30,19,8.4,'g'],[48,26,8.4,'g'],[18,46,9.6,'r'],[42,46,9.6,'r'],[18,67,9.6,'r'],[42,67,9.6,'r']],[12,31,50,69].flatMap(y=>[[19,y,9,'b'],[41,y,9,'b']]),['g','r','b'].flatMap((c,i)=>[11,30,49].map(x=>[x,16+i*24,9,c]))];
+const S3=[12,30,48],B=[0,0,[[30,22,'g',30],[30,58,'b',30]],[[30,21,'b',28],[17,58,'g',28],[43,58,'g',28]],[[17,22,'g',30],[43,22,'b',30],[17,58,'b',30],[43,58,'g',30]],[[13,22,'g',28],[47,22,'b',28],[30,40,'r',28],[13,58,'b',28],[47,58,'g',28]],S3.flatMap(x=>[[x,22,'g',30],[x,58,'b',30]]),[[30,14,'r',20],...S3.flatMap(x=>[[x,40,x===30?'b':'g',21],[x,65,x===30?'b':'g',21]])],0,S3.flatMap((x,i)=>[15,40,65].map(y=>[x,y,'grb'[i],21]))];
+const zig=(p,c)=>`<path d="${p}" fill="none" stroke="${C[c]}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+const bird=`<path d="M34 34Q50 40 47 70 40 58 30 58 14 58 14 42q0-8 8-12z" fill="${C.g}"/><path d="M24 44q12-2 16 14-14 2-16-14z" fill="${C.b}"/><circle cx="24" cy="24" r="10" fill="${C.r}"/><path d="M15 22L6 27l10 3z" fill="#d98a00"/><circle cx="22" cy="22" r="2.4" fill="#fff"/><path d="M26 58v12M32 58v12" stroke="#d98a00" stroke-width="3"/><path d="M26 14q2-8 9-8-1 7-6 10z" fill="${C.r}"/>`;
+const tx=(s,y,z,c)=>`<text x="30" y="${y}" font-size="${z}" text-anchor="middle" font-weight="900" fill="${c}" style="font-family:var(--serif)">${s}</text>`;
+function face(k){const n=k%9+1;return'<svg viewBox="0 0 60 80" aria-hidden="true">'+(k<9?tx(NUM[k],36,34,'#14193a')+tx('萬',72,34,C.r):k<18?D[n].map(a=>dot(...a)).join(''):k<27?(n===1?bird:n===8?zig('M10 34V11L30 27 50 11V34','g')+zig('M10 46V69L30 53 50 69V46','b'):B[n].map(a=>bar(...a)).join('')):k===33?`<rect x="11" y="13" width="38" height="54" rx="3" fill="none" stroke="${C.b}" stroke-width="6"/>`:tx(HON[k-27],58,48,k===31?C.r:k===32?C.g:'#14193a'))+'</svg>'}
+const tile=(k,c='',i=0)=>`<span class="t ${c}" style="--i:${i}">${face(k)}</span>`;
+const groups=(g,hit)=>{let u=false,i=0;return`<div class="gs">${g.map(a=>`<div class="g">${a.map(k=>{const y=!u&&k===hit;if(y)u=true;return tile(k,y?'hit':'',i++)}).join('')}</div>`).join('')}</div>`};
+
+// 聲音：骨牌相碰
+let mute=store('tenpai-mute')==='1',ac;
+function snd(f){if(mute)return;try{ac??=new AudioContext;if(ac.state==='suspended')ac.resume();f(ac.currentTime+.01)}catch{}}
+function clack(t,v=.5,p=1){const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.05,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/d.length*9);n.buffer=b;const q=ac.createBiquadFilter();q.type='bandpass';q.frequency.value=2300*p;q.Q.value=2.2;const g=ac.createGain();g.gain.value=v;n.connect(q).connect(g).connect(ac.destination);n.start(t)}
+function note(t,f,d=.5){const s=ac.createOscillator(),g=ac.createGain();s.type='triangle';s.frequency.value=f;g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(g).connect(ac.destination);s.start(t);s.stop(t+d)}
+const spread=ok=>snd(t=>{for(let i=0;i<9;i++)clack(t+i*.032,.28,.9+Math.random()*.3);if(ok){clack(t+.62,1.1,.75);[392,494,587,784].forEach((f,i)=>note(t+.72+i*.09,f))}});
+
+let best={},l=0;try{best=JSON.parse(store('tenpai-best'))||{}}catch{}
+l=Math.min(LV.length-1,Math.max(0,+store('tenpai-lv')||0));
+const keep=()=>{store('tenpai-best',JSON.stringify(best));store('tenpai-lv',l)};
+let streak=LV.map(()=>0),Q,pick,hint,done,sel;
+const tools=document.querySelector('.tools');
+$('pad').innerHTML=Array.from({length:34},(_,k)=>`<button class="t" data-k="${k}" aria-pressed="false" aria-label="${name(k)}">${face(k)}</button>`).join('');
+$('lv').innerHTML=LV.map((x,i)=>`<button data-l="${i}">${x.n}</button>`).join('');
+function stat(){$('sk').textContent=streak[l];$('bk').textContent=best[l]||0;[...$('lv').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===l))}
+function say(s,tip){$('d').textContent=s;$('d').classList.toggle('tip',!!tip)}
+function hand(){const n=Q.h.length;$('hand').innerHTML=`<div class="line" role="img" aria-label="手牌：${Q.h.map(name).join('、')}" style="--n:${n};--c:${{7:7,10:5}[n]||8}">${Q.h.map((k,i)=>tile(k,'',i)).join('')}</div>`}
+function next(q){Q=q||deal(l);pick=new Set;hint=done=false;$('q').textContent='這副牌聽哪幾張？全部選出來';say(LV[l].d);$('hs').disabled=!LV[l].x;$('hn').disabled=false;$('play').hidden=tools.hidden=false;$('res').hidden=true;hand();pads();stat()}
+function pads(){[...$('pad').children].forEach((b,k)=>b.setAttribute('aria-pressed',pick.has(k)));$('ok').disabled=!pick.size;$('ok').textContent=pick.size?`確定，選了 ${pick.size} 種`:'選出聽的牌'}
+// 把選到的那張胡牌飛進手牌，整副攤開
+function show(){const x=Q.w.find(w=>w.k===sel);$('hand').innerHTML=(x.s?`<h3>胡${name(sel)}：面子加一對眼</h3>${groups(x.s,sel)}`:'')+(x.l?`<h3>胡${name(sel)}：哩咕哩咕，七對加一刻</h3>${groups(x.l,sel)}`:'');
+ document.querySelectorAll('.w[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===sel))}
+function answer(){if(done||!pick.size)return;done=true;const ws=Q.w.map(w=>w.k),bad=[...pick].filter(k=>!ws.includes(k)),miss=ws.filter(k=>!pick.has(k)),ok=!bad.length&&!miss.length;
+ if(ok){if(!hint){streak[l]++;if(streak[l]>(best[l]||0))best[l]=streak[l]}}else streak[l]=0;keep();stat();
+ sel=miss[0]??ws[0];$('play').hidden=tools.hidden=true;const up=ok&&streak[l]>=5&&l<LV.length-1;
+ $('q').textContent=ok?`答對了，聽 ${ws.length} 種`:`差一點，正確是聽 ${ws.length} 種`;
+ say(ok?(hint?'用了提示，這題不計連對':`連對 ${streak[l]} 題`):[miss.length&&`漏了 ${miss.length} 種`,bad.length&&`多選了 ${bad.length} 種`].filter(Boolean).join('，'),1);
+ $('res').innerHTML=`<p>點牌看它怎麼胡</p><div class="row">${ws.map(k=>`<button class="w" data-w="${k}" aria-label="${name(k)}">${tile(k)}${pick.has(k)?'選對':'漏選'}</button>`).join('')}${bad.map(k=>`<span class="w bad">${tile(k)}選錯</span>`).join('')}</div><div class="bar">${up?`<button class="go alt" id="up">挑戰「${LV[l+1].n}」</button>`:''}<button class="go" id="nx">下一題</button></div>`;
+ $('res').hidden=false;show();if(ok)$('hand').insertAdjacentHTML('beforeend','<div id="seal" aria-hidden="true">胡</div>');spread(ok);
+ $('nx').onclick=()=>{next();scrollTo(0,0)};if(up)$('up').onclick=()=>{level(l+1);scrollTo(0,0)};$('nx').focus({preventScroll:true});scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function level(i){l=i;keep();next();snd(t=>clack(t,.7,.6))}
+$('pad').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=+b.dataset.k,on=!pick.has(k);on?pick.add(k):pick.delete(k);pads();snd(t=>clack(t,.55,on?1.1:.8))};
+$('ok').onclick=answer;
+$('res').onclick=e=>{const b=e.target.closest('[data-w]');if(b){sel=+b.dataset.w;show();snd(t=>clack(t+.4,.8,.8))}};
+$('lv').onclick=e=>{const b=e.target.closest('[data-l]');if(b)level(+b.dataset.l)};
+$('hs').onclick=()=>{hint=true;Q.h.sort((a,b)=>a-b);hand();$('hs').disabled=true;say('已理牌，這題不計連對',1);spread()};
+$('hn').onclick=()=>{hint=true;$('hn').disabled=true;say(`聽 ${Q.w.length} 種，這題不計連對`,1)};
+const ico=()=>{$('snd').setAttribute('aria-label',mute?'開啟音效':'關閉音效');$('snd').innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="${mute?'M17 9l5 6M22 9l-5 6':'M17 9q2 3 0 6M20 6q4 6 0 12'}"/></svg>`};ico();
+$('snd').onclick=()=>{mute=!mute;store('tenpai-mute',mute?'1':'0');ico();snd(t=>clack(t,.7))};
+const P=a=>a.map(k=>[k,k]),ev=[0,6,10,12,17,20];
+$('dlg').innerHTML=`<h2 id="dh">怎麼算聽牌</h2><p>台灣麻將拿 16 張，再來一張湊成胡牌就是聽牌。選出所有能胡的牌，全對才算過。自己手上已經有四張的牌不算聽。</p>
+<h3>一般胡牌</h3><p>五組面子（順子或刻子）加一對眼。入門和初級是 7 張和 10 張，當作其他面子已經吃碰好了。</p>
+<h3>哩咕哩咕：七對加一刻</h3><p>要門清。四張一樣的算兩對。聽法有三種：</p>
+<h3>八對，每一對都聽</h3>${groups(P([...ev,29,31]))}
+<h3>一刻六對，單吊剩下那張</h3>${groups([[27,27,27],...P(ev),[33]])}
+<h3>兩刻五對，聽那兩種刻子</h3>${groups([[27,27,27],[33,33,33],...P(ev.slice(1))])}
+<p style="margin-top:14px">同一副牌可能同時聽一般牌型和哩咕，兩邊都要選。各地打法不同，開打前記得先講好。</p><button class="go" id="cl">知道了</button>`;
+$('help').onclick=()=>{$('dlg').showModal();$('dlg').focus();$('dlg').scrollTop=0};$('cl').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+
+next();
+}
+</script></body></html>
